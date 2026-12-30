@@ -6,6 +6,15 @@ from pathlib import Path
 pasta = Path(__file__).parent
 conexao = sqlite3.connect(pasta / "jogos_jogados.db")
 
+# cria a tabela se ainda não existir
+conexao.execute("""
+    CREATE TABLE IF NOT EXISTS jogos_jogados (
+        id INTEGER PRIMARY KEY,
+        nome TEXT NOT NULL,
+        genero TEXT
+    )
+""")
+
 # cria a coluna horas se ainda não tiver
 colunas = [c[1] for c in conexao.execute("PRAGMA table_info(jogos_jogados)")]
 if "horas" not in colunas:
